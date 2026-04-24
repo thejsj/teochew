@@ -1,4 +1,4 @@
-const dictionaryJSON = require("./dictionary.custom.json");
+import dictionaryJSON from "./dictionary.custom.json";
 
 export interface DictionaryEntry {
   word: string;
