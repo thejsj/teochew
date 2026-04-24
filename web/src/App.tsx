@@ -8,8 +8,10 @@ import { WritingQuiz } from './WritingQuiz'
 import { FlashCards, FlashCardSingleCard  } from './FlashCards'
 import { Menu } from '@headlessui/react'
 import { HamburgerIcon } from './Icons'
-import { Link, Route,useRoute,  useLocation, Redirect } from "wouter";
+import { Link, Route, useRoute, useLocation, Redirect } from "wouter";
 import { VocabularySelector } from './VocabularySelector';
+import { AuthProvider, useAuth } from './AuthContext';
+import { Login } from './Login';
 
 const MenuLink = (props: { href: string, children: JSX.Element | string}) => {
   const [isMatch] = useRoute(props.href);
@@ -46,7 +48,15 @@ const popMenuLinks : Record<string, { label: string, component: JSX.Element }> =
   }
 }
 
-function App() {
+function AppInner() {
+  const { user, loading, signOut } = useAuth();
+  const [location] = useLocation();
+
+  if (location === '/login') {
+    if (loading) return null;
+    return user ? <Redirect to="/" /> : <Login />;
+  }
+
   return (
     <div className="app" key={'main'}>
       <header className="app-header border-zinc-200 border-y-2 md:border-b-2 flex flex-row">
@@ -60,6 +70,16 @@ function App() {
               })}
             </div>
           </div>
+
+          {/* Desktop sign in / sign out */}
+          <div className="hidden md:flex items-center pr-4">
+            {!loading && (
+              user
+                ? <button onClick={signOut} className="ml-4 text-zinc-500 hover:text-zinc-700 text-sm">Sign out</button>
+                : <Link href="/login"><a className="ml-4 text-zinc-500 hover:text-zinc-700 text-sm">Sign in</a></Link>
+            )}
+          </div>
+
           <Menu as="div" className="text-left md:hidden">
             <Menu.Button>
               <div className={'h-full p-4 my-1'}>
@@ -76,6 +96,26 @@ function App() {
                     </Link>
                   </Menu.Item>)
                 })}
+
+                {/* Mobile sign in / sign out */}
+                {!loading && (
+                  user
+                    ? <Menu.Item key="signout">
+                        <button
+                          onClick={signOut}
+                          className="group flex w-full items-center rounded-md px-2 py-2 text-xl border-t-[1px] border-zinc-200 text-zinc-500"
+                        >
+                          Sign out
+                        </button>
+                      </Menu.Item>
+                    : <Menu.Item key="signin">
+                        <Link href="/login">
+                          <a className="group flex w-full items-center rounded-md px-2 py-2 text-xl border-t-[1px] border-zinc-200 text-zinc-500" href="/login">
+                            Sign in
+                          </a>
+                        </Link>
+                      </Menu.Item>
+                )}
               </div>
             </Menu.Items>
           </Menu>
@@ -97,6 +137,14 @@ function App() {
         <Redirect to={'/writing-quiz'}/>
       </Route>
     </div>
+  );
+}
+
+function App() {
+  return (
+    <AuthProvider>
+      <AppInner />
+    </AuthProvider>
   );
 }
 
