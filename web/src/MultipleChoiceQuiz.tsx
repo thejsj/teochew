@@ -17,7 +17,7 @@ const QuizCard = (props: { entry: DictionaryEntry }) => {
           >
             <PlayIcon className="h-4 w-4 text-zinc-600" />
           </button>
-          <audio ref={audioRef} className="hidden">
+          <audio key={props.entry.soundLink} ref={audioRef} className="hidden">
             <source src={`https://www.mogher.com/${props.entry.soundLink}`} type="audio/mpeg" />
           </audio>
         </>

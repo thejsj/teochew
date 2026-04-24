@@ -9,6 +9,35 @@ import { ChevronLeft, ChevronRight } from './Icons';
 import { useHomophones } from './hooks/useHomophones';
 import { useVocabularyList } from './hooks/useVocabularyList';
 
+const HomophoneRow = (props: { homophone: [string, CharacterEntry] }) => {
+  const [pengIm, character] = props.homophone;
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const soundLink = character.romanizations.find(r => r.pengIm === pengIm)?.soundLink;
+
+  return (
+    <div className={'border-2 border-b-0 w-full flex flex-row items-center flex-1'}>
+      <div className={'flex flex-row min-w-min flex-1 overflow-x-auto'}>
+        <span className={'border-r-2 p-4'}>{character.simplifiedChar}</span>
+        <span className={'border-r-2 p-4'}>{pengIm}</span>
+        <span className={'grow p-4 whitespace-nowrap'}>{character.definition}</span>
+      </div>
+      {soundLink && (
+        <div className={'flex items-center px-3 shrink-0'}>
+          <button
+            className="bg-zinc-200 cursor-pointer rounded-full h-8 w-8 flex justify-center items-center hover:bg-zinc-300"
+            onClick={() => audioRef.current?.play()}
+          >
+            <PlayIcon className="h-4 w-4 text-zinc-600" />
+          </button>
+          <audio key={soundLink} ref={audioRef} className="hidden">
+            <source src={`https://www.mogher.com/${soundLink}`} type="audio/mpeg" />
+          </audio>
+        </div>
+      )}
+    </div>
+  );
+};
+
 export interface FlashCardsProps {
   entry: DictionaryEntry;
   incrementIndex?: () => void;
@@ -30,7 +59,7 @@ const FlashCard = (props: FlashCardsProps) => {
             >
               <PlayIcon className="h-4 w-4 text-zinc-600" />
             </button>
-            <audio ref={audioRef} className="hidden">
+            <audio key={props.entry.soundLink} ref={audioRef} className="hidden">
               <source src={`https://www.mogher.com/${props.entry.soundLink}`} type="audio/mpeg" />
             </audio>
           </>
@@ -69,16 +98,7 @@ const FlashCard = (props: FlashCardsProps) => {
       {homophones.length > 0 && (
         <div className={'mt-2 text-md border-b-2'}>
           {homophones.map((homophone: [string, CharacterEntry]) => (
-            <div
-              key={homophone[0] + homophone[1].simplifiedChar}
-              className={'border-2 border-b-0 w-full flex flex-row overflow-x-auto flex-1'}
-            >
-              <div className={'flex flex-row min-w-min'}>
-                <span className={'border-r-2 p-4'}>{homophone[1].simplifiedChar}</span>
-                <span className={'border-r-2 p-4'}>{homophone[0]}</span>
-                <span className={'grow p-4 whitespace-nowrap'}>{homophone[1].definition}</span>
-              </div>
-            </div>
+            <HomophoneRow key={homophone[0] + homophone[1].simplifiedChar} homophone={homophone} />
           ))}
         </div>
       )}
