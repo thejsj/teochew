@@ -1,8 +1,10 @@
 import React, { useRef } from 'react';
 import CheckIcon from '@heroicons/react/20/solid/CheckIcon'
 import PlayIcon from '@heroicons/react/20/solid/PlayIcon'
+import { Link } from 'wouter';
 
 import { CharacterEntry , RomaniationEntry} from './types'
+import LinkIcon from '@heroicons/react/20/solid/LinkIcon'
 
 
 interface RomanizationEntryViewProps {
@@ -47,7 +49,12 @@ export const MatchEntryView = (props: MatchEntryViewProps) => {
   const { match } = props;
 
   return (
-    <div className="bg-slate-50 border-2 border-slate-300 mb-8 w-full p-4 rounded-md md:p-10 md:mx-8 block md:basis-5/12 ">
+    <div className="bg-slate-50 border-2 border-slate-300 mb-8 w-full p-4 rounded-md md:p-10 md:mx-8 block md:basis-5/12 relative">
+      <Link href={`/character/${encodeURIComponent(match.simplifiedChar)}`}>
+        <a className="absolute top-3 right-3 text-slate-400 hover:text-slate-600 p-1" title="View character page">
+          <LinkIcon className="h-7 w-7" />
+        </a>
+      </Link>
       <div className={'md:flex md:flex-column md:align-top'}>
         <div className="w-12 mr-4">
           <p className="text-4xl pt-2">{match.simplifiedChar}</p>

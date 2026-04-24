@@ -1,8 +1,9 @@
 export interface RomaniationEntry {
   pengIm: string;
-  verified?: boolean;
+  verified: boolean | null;
   symbol: string;
   soundLink?: string;
+  crId?: number;
 }
 
 export interface CharacterEntry {

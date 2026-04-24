@@ -6,6 +6,7 @@ import { MultipleChoiceQuiz } from './MultipleChoiceQuiz'
 import { MainDictionary } from './MainDictionary'
 import { WritingQuiz } from './WritingQuiz'
 import { FlashCards, FlashCardSingleCard  } from './FlashCards'
+import { CharacterView } from './CharacterView'
 import { Menu } from '@headlessui/react'
 import { HamburgerIcon } from './Icons'
 import { Link, Route, useRoute, useLocation, Redirect } from "wouter";
@@ -129,6 +130,7 @@ function AppInner() {
         return <Route path={key} key={key}>{popMenuLinks[key].component}</Route>
       })}
       <Route path="/flash-card/:word" key={'flash-card'}><FlashCardSingleCard/></Route>
+      <Route path="/character/:char" key={'character'}><CharacterView/></Route>
 
       <Route path="/redirect/multiple-choice-quiz" key={'redirect/multiple-choice-quiz'}>
         <Redirect to={'/multiple-choice-quiz'}/>

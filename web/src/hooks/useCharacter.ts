@@ -20,7 +20,7 @@ export function useCharacter(simple: string | null) {
         .from('characters')
         .select(`
           simple, traditional, word_group, created_at,
-          character_romanizations ( symbol, accepted, romanizations ( peng_im, sound_link ) ),
+          character_romanizations ( id, symbol, accepted, romanizations ( peng_im, sound_link ) ),
           character_definitions ( definitions ( definition ) )
         `)
         .eq('simple', simple)

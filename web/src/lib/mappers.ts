@@ -7,6 +7,7 @@ type SupabaseRomanization = {
 };
 
 type SupabaseCharacterRomanization = {
+  id: number;
   symbol: string;
   accepted: boolean | null;
   romanizations: SupabaseRomanization;
@@ -32,9 +33,10 @@ export type SupabaseCharacterFull = {
 export function toCharacterEntry(row: SupabaseCharacterFull): CharacterEntry {
   const romanizations: RomaniationEntry[] = row.character_romanizations.map((cr) => ({
     pengIm: cr.romanizations.peng_im,
-    verified: cr.accepted === true,
+    verified: cr.accepted,
     symbol: cr.symbol,
     soundLink: cr.romanizations.sound_link ?? undefined,
+    crId: cr.id,
   }));
 
   const definition =
