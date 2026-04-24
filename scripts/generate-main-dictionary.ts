@@ -63,7 +63,11 @@ additions.forEach((entry: EntryCustom) => {
 
 })
 
+const filteredDictionary = Object.fromEntries(
+  Object.entries(dictionary).filter(([, entry]) => entry.definition !== null)
+);
+
 writeFileSync(
   `${WEB_PATH}/dictionary.json`,
-  JSON.stringify(dictionary, null, "  ")
+  JSON.stringify(filteredDictionary, null, "  ")
 );

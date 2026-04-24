@@ -355,16 +355,6 @@
       "呕"
     ]
   },
-  "dan3": {
-    "lookup": "dan3",
-    "value": "/sound/syllabes/ta~3.mp3",
-    "result": [
-      "呾"
-    ],
-    "verified": [
-      "呾"
-    ]
-  },
   "ga6": {
     "lookup": "ga6",
     "value": "/sound/syllabes/ka6.mp3",
@@ -513,16 +503,6 @@
     ],
     "verified": [
       "学"
-    ]
-  },
-  "mo2": {
-    "lookup": "mo2",
-    "value": "/sound/syllabes/mo2.mp3",
-    "result": [
-      "孬"
-    ],
-    "verified": [
-      "孬"
     ]
   },
   "bu3": {
