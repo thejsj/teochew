@@ -1,5 +1,6 @@
 import { DictionaryEntry } from './dictionary';
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
+import PlayIcon from '@heroicons/react/20/solid/PlayIcon'
 import { convertPemgImToIPA } from './lib/main';
 import { Link, useLocation } from 'wouter';
 import { encode, decode } from 'punycode';
@@ -16,10 +17,24 @@ export interface FlashCardsProps {
 
 const FlashCard = (props: FlashCardsProps) => {
   const homophones = useHomophones(props.entry);
+  const audioRef = useRef<HTMLAudioElement>(null)
 
   return (
     <div className="w-4/5 lg:w-3/5 lg:py-8 lg:pb-16 rounded-md">
-      <div className={'flex flex-col items-center border-2'}>
+      <div className={'relative flex flex-col items-center border-2'}>
+        {props.entry.soundLink && (
+          <>
+            <button
+              className="absolute top-2 right-2 bg-zinc-200 cursor-pointer rounded-full h-8 w-8 flex justify-center items-center hover:bg-zinc-300"
+              onClick={() => audioRef.current?.play()}
+            >
+              <PlayIcon className="h-4 w-4 text-zinc-600" />
+            </button>
+            <audio ref={audioRef} className="hidden">
+              <source src={`https://www.mogher.com/${props.entry.soundLink}`} type="audio/mpeg" />
+            </audio>
+          </>
+        )}
         <div className={'flex flex-col items-center grow px-12 py-6 overflow-hidden'}>
           <div className={'flex justify-center flex-row h-6 mb-8'}>
             {props.entry.simplified !== '?' && <p className={'text-2xl'}>{props.entry.simplified}</p>}

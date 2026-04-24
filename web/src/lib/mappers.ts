@@ -71,5 +71,6 @@ export function toDictionaryEntry(row: SupabaseCharacterFull): DictionaryEntry |
     traditional: row.traditional ?? null,
     wordGroup: row.word_group ?? '',
     dateAdded: row.created_at ? row.created_at.split('T')[0] : 'None',
+    soundLink: row.character_romanizations[0]?.romanizations.sound_link ?? undefined,
   };
 }

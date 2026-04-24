@@ -1,10 +1,26 @@
 import { DictionaryEntry  } from './dictionary';
 import React, { useRef, useState, createRef, useEffect } from 'react';
 import { useLocation } from 'wouter'
+import PlayIcon from '@heroicons/react/20/solid/PlayIcon'
 
 const QuizCard = (props: { entry: DictionaryEntry }) => {
+  const audioRef = useRef<HTMLAudioElement>(null)
+
   return (
-    <div className="w-4/5 lg:w-3/5 px-12 py-2 lg:py-8 lg:pb-16 rounded-md">
+    <div className="relative w-4/5 lg:w-3/5 px-12 py-2 lg:py-8 lg:pb-16 rounded-md">
+      {props.entry.soundLink && (
+        <>
+          <button
+            className="absolute top-2 right-2 bg-zinc-200 cursor-pointer rounded-full h-8 w-8 flex justify-center items-center hover:bg-zinc-300"
+            onClick={() => audioRef.current?.play()}
+          >
+            <PlayIcon className="h-4 w-4 text-zinc-600" />
+          </button>
+          <audio ref={audioRef} className="hidden">
+            <source src={`https://www.mogher.com/${props.entry.soundLink}`} type="audio/mpeg" />
+          </audio>
+        </>
+      )}
       <div className={'flex justify-center flex-row h-6 mb-2'}>
         {props.entry.simplified !== '?' && <p className={'text-base'}>{props.entry.simplified}</p>}
         {props.entry.traditional && <p className={'text-base ml-6'}>{props.entry.traditional}</p>}

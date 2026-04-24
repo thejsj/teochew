@@ -6,6 +6,7 @@ export interface DictionaryEntry {
   traditional: string | null;
   wordGroup: string;
   dateAdded: string;
+  soundLink?: string;
 }
 
 export const shuffleArray = (array: any[]) => {
